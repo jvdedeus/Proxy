@@ -1,0 +1,41 @@
+@startuml
+title Diagrama de Classes - Padrão Proxy
+
+interface IParticipante {
+  + obterDadosPessoais(funcionario: Funcionario): List<String>
+}
+
+class ParticipanteProxy implements IParticipante {
+  - incricao: Integer
+  - participante: Participante
+  + obterDadosPessoais(funcionario: Funcionario): List<String>
+}
+
+class Participante implements IParticipante {
+  - incricao: Integer
+  - nome: String
+  - cidade: String
+  + obterDadosPessoais(funcionario: Funcionario): List<String>
+}
+
+class Funcionario {
+  - nome: String
+  - avaliador: Boolean
+  + isAvaliador(): boolean
+}
+
+class BD {
+  - {static} participantes: Map<Integer, Participante>
+  + {static} getParticipante(matricula: Integer): Participante
+  + {static} addParticipante(participante: Participante): void
+}
+
+
+
+ParticipanteProxy --> "1" Participante
+
+ParticipanteProxy ..> Funcionario
+
+Participante ..> BD
+
+@enduml
